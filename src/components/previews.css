@@ -1,0 +1,452 @@
+/* Product previews scale with each card, including the wide case-study layout. */
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+.project {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.projectIntro {
+  display: block;
+  flex: 1;
+  color: var(--text);
+  padding: 12px 12px 0;
+}
+.projectBody {
+  padding: 26px 14px 0;
+}
+.project .row {
+  gap: 8px;
+}
+.project .row small:first-child {
+  color: var(--muted);
+}
+.featured {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.project h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(28px, 2.7vw, 43px);
+}
+.project h3 svg {
+  transition: transform 0.35s;
+}
+.project:hover h3 svg {
+  transform: translate(3px, -3px);
+}
+.project .tags {
+  margin: 18px 0 25px;
+}
+.projectActions,
+.projectLinks,
+.projectActions a,
+.projectLinks a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.projectLinks {
+  color: var(--muted);
+  gap: 18px;
+}
+.projectActions {
+  margin: 0 26px 24px;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.projectLinks svg,
+.projectActions svg {
+  width: 17px;
+  height: 17px;
+}
+.detail .projectLinks {
+  margin-top: 20px;
+}
+.mock {
+  container-type: inline-size;
+  aspect-ratio: 1.61;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(ellipse at 15% 7%, #ffffff47, transparent 60%),
+    linear-gradient(
+      142deg,
+      var(--tone),
+      color-mix(in srgb, var(--tone) 24%, #090c18)
+    );
+}
+.mock:before,
+.mock:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.mock:before {
+  background: radial-gradient(#fff6 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(150deg, #000, transparent 45%, #000);
+  opacity: 0.52;
+}
+.mock:after {
+  border-radius: 50%;
+  inset: 7% -14% -52% 4%;
+  border: 1px solid #fff4;
+  transform: rotate(-23deg);
+  box-shadow:
+    0 0 0 30px #fff1,
+    0 0 0 66px #fff1;
+}
+.mock > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.6s;
+}
+.product {
+  width: 76%;
+  height: 79%;
+  border-radius: 2.7cqw;
+  padding: 3.5cqw 4.5cqw;
+  overflow: hidden;
+  position: relative;
+  background: #fdfdff;
+  color: #1b1d35;
+  border: 1px solid #ffffff54;
+  box-shadow:
+    0 2cqw 5cqw #10142730,
+    0 7cqw 10cqw #0d163a52;
+  font:
+    500 2.35cqw/1.4 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.02em;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 0.8, 0.32, 1),
+    scale 0.55s;
+}
+.appTop,
+.queryLine,
+.references,
+.metrics,
+.days,
+.audioTrack,
+.healthValue,
+.healthNote {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+}
+.appTop {
+  font: 700 3.2cqw var(--head);
+  letter-spacing: -0.04em;
+}
+.appTop span {
+  margin-left: auto;
+  font-size: 2cqw;
+  letter-spacing: 0.18em;
+  opacity: 0.55;
+}
+.appTop svg {
+  width: 4cqw;
+  height: 4cqw;
+  color: var(--tone);
+}
+.mockContent {
+  margin-top: 3.6cqw;
+}
+.mock[data-playing="true"] .mockContent {
+  animation: appear 0.74s ease-out both;
+}
+@keyframes appear {
+  from {
+    opacity: 0.45;
+    transform: translateY(7px);
+  }
+}
+.lexis .product,
+.strata .product,
+.echo .product {
+  color: white;
+  background:
+    radial-gradient(
+      ellipse at 96% -20%,
+      color-mix(in srgb, var(--tone) 40%, #101020),
+      transparent 55%
+    ),
+    #101221;
+  box-shadow:
+    inset 0 0.18cqw 0.35cqw #fff5,
+    0 4cqw 6cqw #110d214a;
+}
+.caseQuestion {
+  font:
+    5cqw/1.25 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  padding: 3cqw 0 4cqw;
+}
+.queryLine {
+  background: #ffffff0c;
+  border: 1px solid #9d7fff9c;
+  padding: 2.5cqw 2cqw;
+  border-radius: 1.5cqw;
+  color: #d7d2ea;
+  box-shadow: 0 0 3cqw #8c56ff29;
+}
+.queryLine svg,
+.references svg,
+.audioTrack svg,
+.healthValue svg,
+.healthNote svg {
+  height: 3cqw;
+  width: 3cqw;
+}
+.queryLine svg:last-child {
+  margin-left: auto;
+  color: #b194ff;
+}
+.references {
+  margin-top: 3cqw;
+  color: #c7bcff;
+}
+.references span {
+  margin-left: auto;
+}
+.metrics,
+.days {
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.metrics b {
+  display: block;
+  font: 700 5.5cqw/1.15 var(--head);
+  letter-spacing: -0.05em;
+}
+.metrics span {
+  background: #0ac98422;
+  color: #097955;
+  padding: 0.65cqw 1.4cqw;
+  border-radius: 2cqw;
+  font-size: 2.2cqw;
+}
+.strata .metrics span {
+  color: #ffadaf;
+  background: #ff8dac1c;
+}
+.days {
+  font-size: 1.85cqw;
+  opacity: 0.79;
+}
+.chart {
+  color: var(--tone);
+  margin: 1.7cqw 0 1cqw;
+  width: 100%;
+  background: repeating-linear-gradient(
+    transparent 0 4cqw,
+    #8b96b233 4cqw calc(4cqw + 1px)
+  );
+}
+[data-playing="true"] path[pathLength="1"] {
+  stroke-dasharray: 1;
+  animation: trace 1.7s cubic-bezier(0.27, 0.78, 0.23, 1) both;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.meeting {
+  font: 600 4.4cqw var(--head);
+  letter-spacing: -0.04em;
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 0.47cqw;
+  height: 16cqw;
+  margin: 2.5cqw 0;
+}
+.wave i {
+  flex: 1;
+  border-radius: 2cqw;
+  background: var(--tone);
+}
+.wave i:nth-child(n + 25) {
+  background: #625863;
+}
+[data-playing="true"] .wave i {
+  animation: music 0.8s ease-in-out calc(-0.12s * var(--i)) infinite alternate;
+}
+@keyframes music {
+  from {
+    transform: scaleY(0.5);
+  }
+  to {
+    transform: scaleY(1.15);
+  }
+}
+.audioTrack div {
+  flex: 1;
+  height: 0.6cqw;
+  border-radius: 2cqw;
+  background: linear-gradient(90deg, var(--tone) 46%, #625863 46%);
+}
+.audioTrack span {
+  font: 2cqw var(--mono);
+}
+.pulse .product {
+  height: 94%;
+  width: 42%;
+  padding: 3.4cqw;
+  border: 1cqw solid #101e29;
+  border-radius: 5cqw;
+}
+.pulse .appTop {
+  margin-top: 1cqw;
+}
+.pulse .mockContent {
+  margin-top: 5cqw;
+}
+.bpm {
+  font: bold 7cqw var(--head);
+  letter-spacing: -0.05em;
+}
+.bpm span {
+  font-size: 2.8cqw;
+  letter-spacing: 0;
+}
+.pulseTrace {
+  margin: 3cqw 0;
+  color: #1baf92;
+}
+.healthNote {
+  font-size: 1.95cqw;
+  border-radius: 1.2cqw;
+  background: #e4f9f3;
+  color: #0a775c;
+  padding: 1.3cqw;
+}
+.board {
+  position: relative;
+  background: radial-gradient(#cdd0e1 1px, transparent 1px);
+  background-size: 2cqw 2cqw;
+  height: 34cqw;
+}
+.board svg {
+  width: 100%;
+}
+.board span {
+  position: absolute;
+  font: 600 2.8cqw var(--head);
+  padding: 2.2cqw;
+  width: 20cqw;
+  height: 17cqw;
+  rotate: -9deg;
+  background: #ffdf73;
+  left: 5%;
+  top: 11%;
+  box-shadow: 0 1cqw 1.2cqw #14255a22;
+}
+.board span + span {
+  left: 60%;
+  top: 28%;
+  background: #c7b5ff;
+  rotate: 7deg;
+}
+.boardCursor {
+  position: absolute;
+  left: 40%;
+  top: 69%;
+  font-size: 2cqw;
+  background: #674ff6;
+  color: white;
+  padding: 0.4cqw 1.5cqw;
+  border-radius: 0.6cqw;
+}
+.boardCursor svg {
+  position: absolute;
+  bottom: 98%;
+  right: 98%;
+  width: 4cqw;
+  height: 4cqw;
+  color: #654efa;
+}
+[data-playing="true"] .boardCursor {
+  animation: collaborate 5s ease infinite alternate;
+}
+@keyframes collaborate {
+  0%,
+  10% {
+    transform: translate(-2cqw, 0);
+  }
+  45%,
+  60% {
+    transform: translate(12cqw, -14cqw);
+  }
+  95%,
+  100% {
+    transform: translate(18cqw, 0);
+  }
+}
+.previewRows div {
+  padding: 1.25cqw 0;
+  border-bottom: 1px solid #9b9db03b;
+  font-size: 2.5cqw;
+}
+.previewRows div:first-child {
+  font: 600 3.6cqw var(--head);
+  letter-spacing: -0.04em;
+}
+.pulse .previewRows div {
+  font-size: 2.1cqw;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root:not(.still) .project:hover .product {
+    scale: 1.055;
+    transform: perspective(900px) rotateY(calc(var(--mx, 0) * -13deg))
+      rotateX(calc(var(--my, 0) * 12deg));
+  }
+  :root:not(.still) .project:hover .mock > img {
+    scale: 1.05;
+  }
+}
+@media (max-width: 850px) {
+  .projectGrid {
+    gap: 16px;
+  }
+  .projectBody {
+    padding: 18px 5px 0;
+  }
+  .projectActions {
+    margin: 0 17px 20px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 767px) {
+  .projectGrid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
